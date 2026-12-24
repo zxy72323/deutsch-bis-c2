@@ -43,6 +43,15 @@ jobs:
             git commit -m 'chore: sync app build [skip ci]'
             git push
           fi
+      - name: Publish to gh-pages branch (best effort)
+        continue-on-error: true
+        run: |
+          git config user.name 'deutsch-bot'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git checkout -B gh-pages
+          git add -A
+          git commit -m 'publish [skip ci]' || true
+          git push -f origin gh-pages
 
   pages:
     needs: sync
