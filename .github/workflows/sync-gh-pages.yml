@@ -1,0 +1,28 @@
+name: sync-gh-pages
+on:
+  push:
+    paths:
+      - '.github/workflows/sync-gh-pages.yml'
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: download app body
+        run: |
+          curl -fsSL -o index.html "https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/QPLeb9BAtohyYbx0ZROczBjKnyb"
+          ls -l index.html
+          head -c 120 index.html
+      - name: push gh-pages
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git checkout -B gh-pages
+          git add -A
+          git commit -m "site: sync v1.0.4 to gh-pages" || echo "no changes"
+          git push origin gh-pages --force
