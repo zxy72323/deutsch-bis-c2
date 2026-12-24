@@ -6,6 +6,8 @@
 - 公益免费分享，**禁止倒卖**。如果你花钱买到了它，请退款并向收款平台举报。
 - 不承诺“包过”，也不承担考试结果。
 
+当前版本：`2026-12-25.7`
+
 ## 文件
 
 | 文件 | 说明 |
@@ -16,8 +18,10 @@
 
 ## 在线使用
 
-- 豆包网页版（作者发布版）：作者账号下的 `app_17mm6qwz3w0`
-- GitHub Pages（本仓库）：启用 Pages 后为 `https://zxy72323.github.io/deutsch-bis-c2/`
+- 豆包网页版（作者发布版，国内直连最稳）：作者账号下的 `app_17mm6qwz3w0`
+- GitHub Pages（本仓库，需手动开启一次）：仓库 Settings → Pages → Source 选 **Deploy from a branch** → 分支 `gh-pages`、目录 `/ (root)` → Save。开启后地址为 `https://zxy72323.github.io/deutsch-bis-c2/`。
+
+> 国内网络访问 `github.io` 时常不稳，分享给朋友时优先给豆包链接。
 
 ## 三端同步（手机 / 平板 / 电脑）
 
@@ -32,7 +36,9 @@
 
 ## 更新应用
 
-作者本机构建出新的 `德语学习器.html` 后，把它上传到自己的托管位置，然后在 Actions 里手动运行 **Sync app** 工作流，填入该文件的直链即可覆盖 `index.html`。
+作者本机构建出新的 `德语学习器.html` 后，把它上传到自己的托管位置，然后在 Actions 里手动运行 **Sync app** 工作流，填入该文件的直链即可覆盖 `index.html`（同时会同步到 `gh-pages` 分支）。
+
+工作流：`.github/workflows/sync-app.yml`
 
 ## 声明
 
