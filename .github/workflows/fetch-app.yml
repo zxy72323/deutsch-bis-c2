@@ -1,0 +1,27 @@
+name: fetch-app
+on:
+  push:
+    paths:
+      - '.github/workflows/fetch-app.yml'
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  fetch:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: download index.html
+        run: curl -fsSL -A "Mozilla/5.0" -o index.html "https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/QPLeb9BAtohyYbx0ZROczBjKnyb"
+      - name: check size
+        run: |
+          ls -l index.html
+          test $(stat -c%s index.html) -gt 400000
+          head -c 60 index.html
+      - name: commit
+        run: |
+          git config user.name "deutsch-bot"
+          git config user.email "bot@users.noreply.github.com"
+          git add index.html
+          git commit -m "app: add index.html v1.0.4" || exit 0
+          git push
